@@ -95,6 +95,10 @@ button,
     outline-color: currentColor !important;
   }
 
+  &.square-button {
+    padding: calc($gap / 2);
+  }
+
   &.transparent {
     padding-left: 0;
     padding-right: 0;
@@ -341,9 +345,18 @@ textarea {
   user-select: none;
 }
 
+h1 .icon {
+  font-size: 24px;
+  margin-right: 10px;
+  vertical-align: top;
+  line-height: 1;
+  z-index: 0;
+}
+
 /* popups */
 
 .popup {
+  min-width: min(300px, 100% - 2 * $gap);
   max-width: calc(100% - 2 * $gap);
   max-height: calc(100% - 2 * $gap);
   margin: auto;
@@ -372,8 +385,10 @@ textarea {
     align-items: center;
     gap: calc($gap / 2);
 
-    h2 {
+    h1 {
       margin: 0;
+      display: flex;
+      align-items: center;
     }
 
     button {

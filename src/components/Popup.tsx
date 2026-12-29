@@ -23,9 +23,8 @@ export function Popup({ children, className, icon, onClose, open, title, ...prop
   >
     <Card>
       <div className="popup-header">
-        {icon && <Icon icon={icon} />}
-        {title && <h2>{title}</h2>}
-        <Button className="transparent" aria-label="Close" onClick={() => dialog.current?.close()}><Icon close /></Button>
+        {(icon || title) && <h1>{icon && <Icon icon={icon} />}{title}</h1>}
+        <Button scheme="transparent" aria-label="Close" onClick={() => dialog.current?.close()}><Icon close /></Button>
       </div>
       <div className="popup-content">
         {children}
