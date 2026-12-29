@@ -1,17 +1,7 @@
 import { writeFileSync } from "fs";
 import { resolve } from "path";
 import { argbFromHex, Hct, hexFromArgb, MaterialDynamicColors, SchemeExpressive } from "@material/material-color-utilities";
-import { allColorNames, capitalize, schemeColorNames, toKebapCase, universalColorNames } from "./index.js";
-
-const colorThemes = {
-  purple: "#7900eb",
-  blue: "#0085eb",
-  teal: "#13c2d9",
-  green: "#00b43c",
-  yellow: "#ffea00",
-  orange: "#d28614",
-  red: "#782424",
-} as const;
+import { allColorNames, colorSchemes, schemeColorNames, toKebapCase, universalColorNames } from "./index.js";
 
 const createSchemes = (hex: string, hueOffset = 0) => {
   const hct = Hct.fromInt(argbFromHex(hex));
@@ -29,27 +19,15 @@ const resolveColor = (token: string, scheme: SchemeExpressive): string => {
   return dynamicColor ? hexFromArgb(dynamicColor.getArgb(scheme)) : "#ffffff";
 };
 
-const themeSchemes = Object.entries(colorThemes).map(([name, hex]) => ({
+const dynamicSchemes = Object.entries(colorSchemes).map(([name, hex]) => ({
   name,
   universal: createSchemes(hex),
   adjusted: createSchemes(hex, 120),
 }));
 
-const generateDiscreteTokens = (mode: "light" | "dark") => {
-  return themeSchemes
-    .flatMap(({ name: themeName, adjusted }) => {
-      const scheme = adjusted[mode];
-      return schemeColorNames.map((schemeToken) => {
-        const name = schemeToken.replace("primary", themeName).replace("Primary", capitalize(themeName));
-        return `--color-${toKebapCase(name)}: ${resolveColor(schemeToken, scheme)};`;
-      });
-    })
-    .join("\n");
-};
-
 const buildDynamicMap = (mode: "light" | "dark") => {
-  return themeSchemes
-    .map(({ name: themeName, universal, adjusted }) => {
+  return dynamicSchemes
+    .map(({ name: schemeName, universal, adjusted }) => {
       const formatEntries = (tokens: readonly string[], scheme: SchemeExpressive) =>
         tokens.map(token => `"${toKebapCase(token)}": ${resolveColor(token, scheme)}`);
 
@@ -58,7 +36,7 @@ const buildDynamicMap = (mode: "light" | "dark") => {
         ...formatEntries(schemeColorNames, adjusted[mode]),
       ];
 
-      return `"${themeName}": (\n${entries.join(",\n")}\n)`;
+      return `"${schemeName}": (\n${entries.join(",\n")}\n)`;
     })
     .join(",\n");
 };
@@ -67,36 +45,9 @@ const sassVariables = allColorNames
   .map(name => `$color-${toKebapCase(name)}: var(--color-${toKebapCase(name)});`)
   .join("\n");
 
-const sass = `@use "sass:map";
-${sassVariables}
-$color-outline-optional: var(--color-outline-optional);
-@mixin color-outline {
-  outline: 1px solid $color-outline-optional;
-  outline-offset: -1px;
-}
+const sass = `${sassVariables}
 
-$theme-colors-light: (${buildDynamicMap("light")});
-$theme-colors-dark: (${buildDynamicMap("dark")});
-
-:root { ${generateDiscreteTokens("light")} --color-outline-optional: transparent; }
-@media (prefers-color-scheme: dark) { :root { ${generateDiscreteTokens("dark")} } }
-
-@mixin color-scheme($theme-name) {
-  @each $token, $value in map.get($theme-colors-light, $theme-name) {
-    --color-#{$token}: #{$value};
-  }
-  &[data-outline] {
-    --color-outline-optional: color-mix(in srgb, #{$color-outline-variant} 33%, transparent);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    @each $token, $value in map.get($theme-colors-dark, $theme-name) {
-      --color-#{$token}: #{$value};
-      &[data-outline] {
-        --color-outline-optional: color-mix(in srgb, #{$color-outline-variant} 66%, transparent);
-      }
-    }
-  }
-}`;
+$scheme-colors-light: (${buildDynamicMap("light")});
+$scheme-colors-dark: (${buildDynamicMap("dark")});`;
 
 writeFileSync(resolve(import.meta.dirname, "color.build.scss"), sass, "utf-8");

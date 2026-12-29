@@ -4,6 +4,7 @@ export { Checkbox } from "./components/Checkbox.js";
 export { Dropdown, type DropdownOption } from "./components/Dropdown.js";
 export { Icon, ICONS } from "./components/Icon.js";
 export { type IconType } from "./components/Icon.js";
+export { Popup } from "./components/Popup.js";
 export { Spinner } from "./components/Spinner.js";
 export { ThemeSelector } from "./components/ThemeSelector.js";
 

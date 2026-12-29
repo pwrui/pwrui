@@ -38,6 +38,7 @@ Use any of the pwrui components with `import { <Component> } from "pwrui";`:
 - `<Button />` - Control element for triggering an action.
 - `<Dropdown />` - Control element for selecting from a set of options.
 - `<Icon />` - Symbol for providing visual cues.
+- `<Popup />` - Modal dialog for displaying content on top of the page.
 - `<Spinner />` - Indicator of an ongoing process.
 - `<ThemeSelector />` - Control element for switching between light and dark theme.
 </details>

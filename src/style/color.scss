@@ -1,0 +1,49 @@
+@use "sass:map";
+@use "sass:string";
+@use "color.build" as *;
+@forward "color.build";
+
+@mixin color-outline {
+  outline: 1px solid $color-outline-optional;
+  outline-offset: -1px;
+}
+
+@mixin discrete-colors($scheme-colors) {
+  @each $scheme-name, $colors in $scheme-colors {
+    @each $token, $value in $colors {
+      $index: string.index($token, "primary");
+      @if $index {
+        --color-#{string.slice($token, 1, $index - 1)}#{$scheme-name}#{string.slice($token, $index + 7)}: #{$value};
+      }
+    }
+  }
+}
+
+:root {
+  @include discrete-colors($scheme-colors-light);
+  --color-outline-optional: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    @include discrete-colors($scheme-colors-dark);
+  }
+}
+
+@mixin color-scheme($scheme-name) {
+  @each $token, $value in map.get($scheme-colors-light, $scheme-name) {
+    --color-#{$token}: #{$value};
+  }
+  &[data-outline] {
+    --color-outline-optional: color-mix(in srgb, #{$color-outline-variant} 33%, transparent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    @each $token, $value in map.get($scheme-colors-dark, $scheme-name) {
+      --color-#{$token}: #{$value};
+      &[data-outline] {
+        --color-outline-optional: color-mix(in srgb, #{$color-outline-variant} 66%, transparent);
+      }
+    }
+  }
+}

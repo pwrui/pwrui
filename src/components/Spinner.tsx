@@ -1,11 +1,10 @@
-import { ComponentProps, PropsWithChildren, ReactElement, ReactNode } from "react";
+import { ComponentProps, CSSProperties, PropsWithChildren, ReactElement, ReactNode } from "react";
 import { Icon } from "./Icon.js";
-import { COLOR } from "../style/index.js";
 
-export function Spinner({ children, className, error, fullscreen = false, style, visible = true, ...props }: PropsWithChildren<ComponentProps<"div"> & { error?: ReactNode, fullscreen?: boolean, visible?: boolean }>): ReactElement {
+export function Spinner({ children, className, delayMs = 0, error, fullscreen = false, style, visible = true, ...props }: PropsWithChildren<ComponentProps<"div"> & { delayMs?: number, error?: ReactNode, fullscreen?: boolean, visible?: boolean }>): ReactElement {
 	return <div
-		className={`spinner ${visible ? "" : "hidden"} ${fullscreen ? "fullscreen" : ""} ${className ?? ""}`}
-		style={error ? { ...style, color: COLOR.error } : style}
+		className={`spinner ${visible ? "" : "hidden"} ${fullscreen ? "fullscreen" : ""} ${error ? "error" : ""} ${className ?? ""}`}
+		style={{ "--spinner-delay": `${delayMs}ms`, ...style } as CSSProperties}
 		{...props}
 	>
 		{error

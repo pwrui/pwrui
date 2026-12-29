@@ -2,7 +2,6 @@ import { ComponentProps, ReactElement, useCallback, useState } from "react";
 
 import { Button } from "./Button.js";
 import { Icon } from "./Icon.js";
-import { COLOR } from "../style/index.js";
 
 export function Checkbox({
   children,
@@ -33,12 +32,14 @@ export function Checkbox({
         const next = !(checked ?? uncontrolledChecked);
         if (checked === undefined) setUncontrolledChecked(next);
         setChecked?.(next);
-      }, [checked, setChecked, setUncontrolledChecked])}
+      }, [checked, setChecked, uncontrolledChecked])}
       style={{ ...style }}
       className="transparent"
+      role="checkbox"
+      aria-checked={internalChecked}
       {...props}
     >
-      <Icon style={{ color: internalChecked ? COLOR.primary : COLOR.outlineVariant, height: "24px" }} icon={internalChecked ? "check_box" : "check_box_outline_blank"} />
+      <Icon style={{ height: "24px" }} icon={internalChecked ? "check_box" : "check_box_outline_blank"} />
       {children ?? null}
     </Button>
   </>;
