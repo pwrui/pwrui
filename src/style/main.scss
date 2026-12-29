@@ -342,6 +342,10 @@ textarea {
 
 /* icons */
 
+.icon.material-symbols-outlined {
+  font-size: var(--size-icon);
+}
+
 .icon {
   font-size: var(--size-icon);
   font-variation-settings:
