@@ -128,7 +128,16 @@ button[role="checkbox"] {
 /* text inputs */
 
 textarea,
-input:where(:not([type]), [type="text"], [type="date"], [type="time"], [type="password"], [type="number"], [type="email"], [type="search"]):where(:not(.dropdown input)) {
+input:where(
+    :not([type]),
+    [type="text"],
+    [type="date"],
+    [type="time"],
+    [type="password"],
+    [type="number"],
+    [type="email"],
+    [type="search"]
+  ):where(:not(.dropdown input)) {
   width: 100%;
   height: calc($gap + var(--size-icon));
   padding: calc($gap / 2) $gap;
@@ -345,12 +354,8 @@ textarea {
   user-select: none;
 }
 
-h1 .icon {
-  font-size: 24px;
-  margin-right: 10px;
-  vertical-align: top;
-  line-height: 1;
-  z-index: 0;
+h1 {
+  --size-icon: 1.4em;
 }
 
 /* popups */
