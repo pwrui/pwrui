@@ -155,6 +155,11 @@ export function Dropdown<Value extends DropdownValue>({
 		};
 	}, [expanded, internalValue, filteredOptionValuePreview, internalFilter, filteredOptions]);
 
+	const longestLabels = useMemo(() => {
+		const length = (label: ReactNode) => typeof label === "string" || typeof label === "number" ? String(label).length : 0;
+		return options.map(option => option.label).sort((a, b) => length(b) - length(a)).slice(0, 10);
+	}, [options]);
+
 	const list = <div className={`dropdown-list dropdown-list-${listDirection}`}>
 		<div {...(displayAsList ? props : {})}
 			tabIndex={-1}
@@ -197,6 +202,16 @@ export function Dropdown<Value extends DropdownValue>({
 				ref={dropdown}
 				tabIndex={readOnly ? undefined : 0}
 				onFocus={() => (setExpanded(true), setAutoScroll(true))}
+				onMouseDown={event => {
+					props.onMouseDown?.(event);
+					const focused = document.activeElement;
+					const target = event.target as HTMLElement;
+					// clicking outside of the list and filter input while focused collapses the dropdown
+					if (focused instanceof HTMLElement && dropdown.current?.contains(focused) && !listRef.current?.contains(target) && target.tagName !== "INPUT") {
+						event.preventDefault();
+						focused.blur();
+					}
+				}}
 				onBlur={event => {
 					const target = event.relatedTarget;
 					if (target && (target instanceof HTMLElement)) {
@@ -215,29 +230,34 @@ export function Dropdown<Value extends DropdownValue>({
 				}}
 			>
 				<div className="dropdown-value">
-					{options.length ? (
-						!expanded || internalFilter === undefined ? options.find(option => option.value == internalValue)?.label : <><Icon search /><input type="text" autoFocus spellCheck={false} value={internalFilter} tabIndex={-1} enterKeyHint="done" {...{
-							[captureInputs ? "onInputCapture" : "onInput"]: (event: FormEvent<HTMLInputElement>) => {
-								if (captureInputs) {
-									event.stopPropagation();
-								}
-								setInternalFilter(event.currentTarget.value);
-							},
-							[captureInputs ? "onKeyDownCapture" : "onKeyDown"]: (event: KeyboardEvent) => {
-								if (event.key === "Enter") {
+					<div className="dropdown-current">
+						{options.length ? (
+							!expanded || internalFilter === undefined ? options.find(option => option.value == internalValue)?.label : <><Icon search /><input type="text" autoFocus spellCheck={false} size={1} value={internalFilter} tabIndex={-1} enterKeyHint="done" {...{
+								[captureInputs ? "onInputCapture" : "onInput"]: (event: FormEvent<HTMLInputElement>) => {
 									if (captureInputs) {
 										event.stopPropagation();
 									}
-									event.preventDefault();
-									const value = filteredOptionValuePreview ?? internalValue;
-									if (value !== undefined) {
-										setValueBoth(value);
-										(document.activeElement as HTMLElement).blur();
+									setInternalFilter(event.currentTarget.value);
+								},
+								[captureInputs ? "onKeyDownCapture" : "onKeyDown"]: (event: KeyboardEvent) => {
+									if (event.key === "Enter") {
+										if (captureInputs) {
+											event.stopPropagation();
+										}
+										event.preventDefault();
+										const value = filteredOptionValuePreview ?? internalValue;
+										if (value !== undefined) {
+											setValueBoth(value);
+											(document.activeElement as HTMLElement).blur();
+										}
 									}
 								}
-							}
-						}} /></>
-					) : noOptionsMessage}
+							}} /></>
+						) : noOptionsMessage}
+					</div>
+					<div className="dropdown-sizer" aria-hidden="true">
+						{longestLabels.map((label, index) => <div key={index}>{label}</div>)}
+					</div>
 				</div>
 				<Icon icon={`keyboard_arrow_${expanded ? "up" : "down"}`} className="dropdown-icon" />
 				{list}
