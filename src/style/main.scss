@@ -3,6 +3,7 @@
 @use "color" as *;
 
 $gap: var(--gap);
+$gap-s: var(--gap-s);
 $radius: var(--radius);
 
 :root {
@@ -14,6 +15,7 @@ $radius: var(--radius);
 
   --size-icon: 20px;
   --gap: 10px;
+  --gap-s: 7px;
   --radius: 12px;
 
   accent-color: $color-primary;
@@ -54,15 +56,15 @@ html {
 button,
 .button {
   width: fit-content;
-  min-height: calc($gap + var(--size-icon));
-  padding: calc($gap / 2) $gap;
+  min-height: calc(2 * $gap-s + var(--size-icon));
+  padding: $gap-s $gap;
   box-sizing: border-box;
   display: inline-flex;
   vertical-align: middle;
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  gap: calc($gap / 2);
+  gap: $gap-s;
 
   font: inherit;
   font-weight: 600;
@@ -96,7 +98,7 @@ button,
   }
 
   &.square-button {
-    padding: calc($gap / 2);
+    padding: $gap-s;
   }
 
   &.transparent {
@@ -139,8 +141,8 @@ input:where(
     [type="search"]
   ):where(:not(.dropdown input)) {
   width: 100%;
-  height: calc($gap + var(--size-icon));
-  padding: calc($gap / 2) $gap;
+  height: calc(2 * $gap-s + var(--size-icon));
+  padding: $gap-s $gap;
   vertical-align: middle;
   appearance: none;
 
@@ -174,7 +176,7 @@ input:where(
 
 textarea {
   height: auto;
-  min-height: calc($gap + var(--size-icon));
+  min-height: calc(2 * $gap-s + var(--size-icon));
   resize: vertical;
 }
 
@@ -197,14 +199,14 @@ textarea {
 /* dropdowns */
 
 .dropdown {
-  height: calc($gap + var(--size-icon));
-  padding: calc($gap / 2) $gap;
+  height: calc(2 * $gap-s + var(--size-icon));
+  padding: $gap-s $gap;
   box-sizing: border-box;
   display: inline-flex;
   vertical-align: middle;
   flex-direction: row;
   align-items: center;
-  gap: calc($gap / 2);
+  gap: $gap-s;
 
   background: $color-surface-container-low;
   border-radius: $radius;
@@ -240,7 +242,7 @@ textarea {
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: calc($gap / 2);
+      gap: $gap-s;
     }
 
     .dropdown-current {
@@ -314,7 +316,7 @@ textarea {
 
 .dropdown .dropdown-list {
   position: absolute;
-  padding-top: calc($gap + var(--size-icon));
+  padding-top: calc(2 * $gap-s + var(--size-icon));
   top: 0;
   left: 0;
   z-index: 1;
@@ -334,14 +336,14 @@ textarea {
 }
 
 .dropdown-item {
-  min-height: calc($gap + var(--size-icon));
-  padding: calc($gap / 2) $gap;
+  min-height: calc(2 * $gap-s + var(--size-icon));
+  padding: $gap-s $gap;
   box-sizing: border-box;
   display: flex;
   flex-direction: row;
   align-items: center;
   flex: 1 0;
-  gap: calc($gap / 2);
+  gap: $gap-s;
   background: $color-surface-container-low;
   border-radius: $radius;
   -webkit-tap-highlight-color: transparent;
@@ -409,7 +411,7 @@ h1 {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: calc($gap / 2);
+    gap: $gap-s;
 
     h1 {
       margin: 0;
