@@ -39,7 +39,7 @@ export function Checkbox({
       aria-checked={internalChecked}
       {...props}
     >
-      <Icon style={{ height: "24px" }} icon={internalChecked ? "check_box" : "check_box_outline_blank"} />
+      <Icon icon={internalChecked ? "check_box" : "check_box_outline_blank"} />
       {children ?? null}
     </Button>
   </>;
